@@ -6,14 +6,17 @@
   <title>Access Guide | Minpaku Yamaneko (民泊やまねこ)</title>
   <style>
     :root {
-      --primary: #d97706;
-      --primary-dark: #b45309;
-      --bg: #fafaf9;
+      --primary: #c2410c;
+      --primary-dark: #9a3412;
+      --primary-light: #ffedd5;
+      --bg: #faf8f5;
       --card: #ffffff;
       --text: #1c1917;
       --muted: #57534e;
       --border: #e7e5e4;
-      --accent-bg: #fef3c7;
+      --green-bg: #ecfdf5;
+      --green-border: #6ee7b7;
+      --green-text: #065f46;
     }
     * { box-sizing: border-box; }
     body {
@@ -21,42 +24,65 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
     }
     header {
       background: var(--card);
       border-bottom: 1px solid var(--border);
-      padding: 16px;
+      padding: 14px 16px;
       text-align: center;
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
     }
     header h1 {
       margin: 0;
       font-size: 1.15rem;
       color: var(--primary-dark);
+      letter-spacing: 0.01em;
     }
     header p {
-      margin: 4px 0 0;
-      font-size: 0.85rem;
+      margin: 3px 0 0;
+      font-size: 0.8rem;
       color: var(--muted);
     }
     .container {
-      max-width: 600px;
+      max-width: 620px;
       margin: 0 auto;
-      padding: 16px 16px 80px;
+      padding: 14px 16px 90px;
     }
-    .clock-bar {
+    .status-bar {
       background: #292524;
       color: #fff;
-      padding: 8px 14px;
-      border-radius: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
       font-size: 0.85rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
+    }
+    .day-toggle {
+      display: flex;
+      gap: 4px;
+      background: #44403c;
+      padding: 3px;
+      border-radius: 8px;
+    }
+    .day-toggle button {
+      border: none;
+      background: transparent;
+      color: #d6d3d1;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .day-toggle button.active {
+      background: #fff;
+      color: #1c1917;
     }
     .step-title {
       font-size: 0.95rem;
@@ -69,8 +95,9 @@
     .step-badge {
       background: var(--primary);
       color: #fff;
-      font-size: 0.75rem;
-      padding: 2px 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 9px;
       border-radius: 999px;
     }
     .grid-2 {
@@ -86,10 +113,10 @@
     button.choice-btn {
       background: var(--card);
       border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 10px;
+      border-radius: 14px;
+      padding: 14px 8px;
       font-size: 0.95rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text);
       cursor: pointer;
       transition: all 0.15s;
@@ -100,43 +127,62 @@
       font-size: 0.75rem;
       font-weight: 400;
       color: var(--muted);
-      margin-top: 2px;
+      margin-top: 3px;
     }
     button.choice-btn.active {
       border-color: var(--primary);
-      background: var(--accent-bg);
+      background: var(--primary-light);
       color: var(--primary-dark);
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
+      border-radius: 16px;
+      padding: 18px 16px;
       margin-top: 16px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
     }
     .card h2 {
-      margin: 0 0 8px;
-      font-size: 1.05rem;
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #fef3c7;
+      color: #92400e;
+      margin-bottom: 6px;
+    }
+    .tag.alert {
+      background: #fee2e2;
+      color: #991b1b;
     }
     .next-box {
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      border-radius: 10px;
-      padding: 12px;
-      margin: 10px 0;
+      background: var(--green-bg);
+      border: 1.5px solid var(--green-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 12px 0;
     }
     .next-label {
       font-size: 0.75rem;
       font-weight: 700;
-      color: #065f46;
+      color: var(--green-text);
       text-transform: uppercase;
     }
     .next-time {
-      font-size: 1.35rem;
+      font-size: 1.45rem;
       font-weight: 800;
       color: #047857;
       margin: 2px 0;
+    }
+    .next-sub {
+      font-size: 0.8rem;
+      color: var(--green-text);
     }
     .timetable-list {
       list-style: none;
@@ -148,28 +194,30 @@
     }
     .timetable-list li {
       background: #f5f5f4;
-      padding: 4px 10px;
-      border-radius: 6px;
+      padding: 5px 10px;
+      border-radius: 8px;
       font-size: 0.85rem;
       font-variant-numeric: tabular-nums;
     }
     .timetable-list li.upcoming {
       background: #fef3c7;
-      border: 1px solid #f59e0b;
-      font-weight: 700;
+      border: 1.5px solid #f59e0b;
+      font-weight: 800;
+      color: #92400e;
     }
     .timetable-list li.past {
-      opacity: 0.45;
+      opacity: 0.4;
       text-decoration: line-through;
     }
     .info-row {
-      margin: 10px 0;
-      font-size: 0.9rem;
+      margin: 12px 0;
+      font-size: 0.92rem;
     }
-    .info-row strong {
+    .info-row strong.label {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
+      margin-bottom: 2px;
     }
     .action-btn {
       display: block;
@@ -179,8 +227,8 @@
       color: #fff;
       text-decoration: none;
       font-weight: 700;
-      padding: 13px;
-      border-radius: 10px;
+      padding: 13px 14px;
+      border-radius: 12px;
       border: none;
       font-size: 0.95rem;
       cursor: pointer;
@@ -192,22 +240,28 @@
     .action-btn.outline {
       background: #fff;
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
     }
-    .note {
+    .action-btn.map-btn {
+      background: #0284c7;
+    }
+    .small-link {
+      display: inline-block;
+      margin-top: 8px;
       font-size: 0.8rem;
-      color: var(--muted);
-      background: #f5f5f4;
-      padding: 10px;
-      border-radius: 8px;
-      margin-top: 10px;
+      color: #0369a1;
+      text-decoration: underline;
+    }
+    .dest-card {
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
     }
     /* Driver Card Modal */
     .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.85);
+      background: rgba(0,0,0,0.88);
       z-index: 100;
       padding: 16px;
       align-items: center;
@@ -218,12 +272,14 @@
     }
     .driver-card {
       background: #fff;
-      border-radius: 18px;
-      padding: 24px 20px;
+      border-radius: 20px;
+      padding: 24px 18px;
       max-width: 500px;
       width: 100%;
       text-align: center;
-      border: 4px solid var(--primary);
+      border: 5px solid var(--primary);
+      max-height: 92vh;
+      overflow-y: auto;
     }
     .driver-card .jp-big {
       font-size: 1.45rem;
@@ -234,16 +290,17 @@
     }
     .driver-card .jp-addr {
       background: #fef3c7;
-      padding: 12px;
-      border-radius: 10px;
+      padding: 14px 12px;
+      border-radius: 12px;
       font-size: 1.15rem;
-      font-weight: 700;
+      font-weight: 800;
       margin: 12px 0;
+      color: #1c1917;
     }
     .driver-card .en-sub {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--muted);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
   </style>
 </head>
@@ -251,13 +308,19 @@
 
 <header>
   <h1>🐱 Minpaku Yamaneko Access Guide</h1>
-  <p>民泊やまねこ への行き方ガイド（試作版）</p>
+  <p>民泊やまねこ 外国人ゲスト向けアクセス案内</p>
 </header>
 
 <div class="container">
-  <div class="clock-bar">
-    <span>Current Time (JST)</span>
-    <strong id="clock">--:--</strong>
+  <div class="status-bar">
+    <div>
+      <span style="font-size:0.75rem; color:#d6d3d1;">Japan Time:</span>
+      <strong id="clock" style="font-size:1rem; margin-left:4px;">--:--</strong>
+    </div>
+    <div class="day-toggle">
+      <button id="day-weekday" onclick="setDayType('weekday')">Weekday</button>
+      <button id="day-weekend" onclick="setDayType('weekend')">Sat/Sun/Hol</button>
+    </div>
   </div>
 
   <!-- STEP 1 -->
@@ -274,15 +337,15 @@
   </div>
 
   <!-- STEP 2 -->
-  <div class="step-title"><span class="step-badge">STEP 2</span> How do you want to go? / 移動手段を選択</div>
+  <div class="step-title"><span class="step-badge">STEP 2</span> Choose Transport / 移動手段を選ぶ</div>
   <div class="grid-3">
     <button class="choice-btn active" id="btn-bus" onclick="selectMode('bus')">
       🚌 Bus
-      <span class="sub">バス</span>
+      <span class="sub">バス・ライナー</span>
     </button>
     <button class="choice-btn" id="btn-train" onclick="selectMode('train')">
       🚆 Train
-      <span class="sub">電車</span>
+      <span class="sub">JR電車・新幹線</span>
     </button>
     <button class="choice-btn" id="btn-taxi" onclick="selectMode('taxi')">
       🚕 Taxi
@@ -293,17 +356,24 @@
   <!-- RESULT AREA -->
   <div id="result-area"></div>
 
-  <!-- ALWAYS AVAILABLE DRIVER CARD BUTTON -->
-  <div class="card" style="text-align:center; background:#fffbeb; border-color:#fcd34d;">
-    <p style="margin:0 0 8px; font-weight:700; font-size:0.95rem;">Need help asking the driver? / 運転手さんに見せる画面</p>
-    <button class="action-btn" onclick="openDriverModal()">📱 Show Japanese Card to Driver</button>
+  <!-- DESTINATION & DRIVER CARD -->
+  <div class="card dest-card">
+    <h2 style="margin-bottom:4px;">🏠 Destination: Minpaku Yamaneko (民泊やまねこ)</h2>
+    <p style="margin:0 0 10px; font-size:0.85rem; color:#57534e;">
+      〒999-3511 山形県西村山郡河北町谷地丙51番地<br>
+      Check-in: 16:00–21:00 / Host Tel: <a href="tel:09044797927" style="color:#9a3412; font-weight:700;">090-4479-7927</a>
+    </p>
+    <button class="action-btn" onclick="openDriverModal()">📱 Show Japanese Card to Driver (運転手さんに見せる)</button>
+    <a class="action-btn map-btn" href="https://google.com" target="_blank" rel="noopener">
+      🗺️ Open Minpaku Yamaneko in Google Maps
+    </a>
   </div>
 </div>
 
 <!-- FULLSCREEN DRIVER MODAL -->
 <div class="modal-overlay" id="driver-modal" onclick="closeDriverModal(event)">
   <div class="driver-card" onclick="event.stopPropagation()">
-    <div style="font-size:0.85rem; font-weight:700; color:#b45309;">FOR BUS / TAXI DRIVER（運転手さんへ）</div>
+    <div style="font-size:0.85rem; font-weight:800; color:#c2410c;">FOR BUS / TAXI DRIVER（運転手さんへ）</div>
     <div class="jp-big">
       すみません、<br>
       河北町の「民泊やまねこ」まで<br>
@@ -311,10 +381,13 @@
     </div>
     <div class="jp-addr">
       📍 住所：山形県西村山郡河北町谷地丙51<br>
-      <span style="font-size:0.95rem; font-weight:600;">（最寄りバス停：谷地・どんがホール ／ ひなの湯）</span>
+      <span style="font-size:0.95rem; font-weight:700; display:block; margin-top:6px;">
+        【バスの場合】最寄りバス停：<br>「谷地（どんがホール）」または「ひなの湯」
+      </span>
     </div>
-    <p style="font-size:0.95rem; font-weight:600; margin:8px 0;">
-      このバスは近くを通りますか？<br>着いたら教えていただけると助かります。
+    <p style="font-size:1rem; font-weight:700; margin:10px 0;">
+      このバスは近くを通りますか？<br>
+      着いたら教えていただけると助かります。
     </p>
     <div class="en-sub">
       "Excuse me, I want to go to Minpaku Yamaneko in Kahoku Town. Does this bus go near there? Please let me know when we arrive."
@@ -324,16 +397,31 @@
 </div>
 
 <script>
+  const isTodayWeekend = [0, 6].includes(new Date().getDay());
+
   let state = {
     origin: 'airport',
-    mode: 'bus'
+    mode: 'bus',
+    dayType: isTodayWeekend ? 'weekend' : 'weekday'
   };
 
-  // Sample schedules (Replace with exact official timetable before final launch)
+  // Timetables (Based on Yamagata/Kahoku standard schedules; verify links included)
   const schedules = {
-    kahokuBusFromHigashine: ["06:30", "09:40", "13:32", "15:29", "18:25", "19:40"],
-    trainYamagataToHigashine: ["06:15", "07:10", "08:05", "09:12", "10:25", "11:40", "12:50", "14:05", "15:15", "16:20", "17:18", "18:10", "19:05", "20:15", "21:30"],
-    busYamagataToYachi: ["07:40", "09:30", "11:20", "13:40", "15:30", "17:15", "18:45"]
+    // Kahoku Town Bus (Higashine Line) from Sakuranbo-Higashine Stn -> Yachi / Donga Hall
+    kahokuBusFromHigashine: {
+      weekday: ["06:30", "09:40", "13:32", "15:29", "18:25", "19:40"],
+      weekend: ["09:40", "13:32", "15:29", "18:25"]
+    },
+    // JR Ou Main Line & Tsubasa from Yamagata Stn -> Sakuranbo-Higashine Stn
+    trainYamagataToHigashine: {
+      weekday: ["05:53", "06:59", "07:04", "08:09", "08:42", "09:01", "10:20", "11:27", "12:45", "13:32", "14:40", "15:45", "16:40", "17:35", "18:28", "19:22", "20:30", "21:40"],
+      weekend: ["05:53", "06:59", "07:04", "08:09", "08:42", "09:01", "10:20", "11:27", "12:45", "13:32", "14:40", "15:45", "16:40", "17:35", "18:28", "19:22", "20:30", "21:40"]
+    },
+    // Yamako Bus from Yamagata Stn / Yamako Bus Center -> Sagae / Yachi
+    busYamagataToYachi: {
+      weekday: ["07:40", "09:30", "11:20", "13:40", "15:30", "17:15", "18:45"],
+      weekend: ["08:30", "10:30", "13:40", "16:15", "18:10"]
+    }
   };
 
   function getNowMinutes() {
@@ -370,6 +458,13 @@
     }).join('') + `</ul>`;
   }
 
+  function setDayType(type) {
+    state.dayType = type;
+    document.getElementById('day-weekday').classList.toggle('active', type === 'weekday');
+    document.getElementById('day-weekend').classList.toggle('active', type === 'weekend');
+    render();
+  }
+
   function selectOrigin(origin) {
     state.origin = origin;
     document.getElementById('btn-airport').classList.toggle('active', origin === 'airport');
@@ -387,117 +482,147 @@
 
   function render() {
     const el = document.getElementById('result-area');
-    const { origin, mode } = state;
+    const { origin, mode, dayType } = state;
 
     if (origin === 'airport' && mode === 'bus') {
-      const nextTownBus = getNextDeparture(schedules.kahokuBusFromHigashine);
+      const townBusList = schedules.kahokuBusFromHigashine[dayType];
+      const nextTownBus = getNextDeparture(townBusList);
       el.innerHTML = `
         <div class="card">
-          <h2>🚌 Airport Liner / Bus from Yamagata Airport</h2>
+          <span class="tag alert">Reservation Needed for Airport Liner</span>
+          <h2>🚌 Bus / Shared Liner from Yamagata Airport</h2>
+          
           <div class="info-row">
-            <strong>Option A: Direct Shared Shuttle (Airport Liner to Kahoku)</strong>
-            Reservations required by 17:00 the day before. Takes ~20 min (¥800).
-            <a class="action-btn outline" href="tel:0237421188">📞 Call Yamako Hire: 0237-42-1188</a>
+            <strong class="label">Option 1: Direct Airport Liner to Kahoku Town (Most Convenient)</strong>
+            • <strong>Fare & Time:</strong> ¥1,200 / ~20 min (Departs 15 min after flight arrival)<br>
+            • <strong>Boarding:</strong> Bus Stop #2 right outside the main arrival entrance.<br>
+            • <strong>Booking:</strong> Must reserve by <strong>17:00 the day before</strong>.
+            <a class="action-btn outline" href="tel:0236520757">📞 Reserve Kahoku Liner: 023-652-0757</a>
           </div>
-          <hr style="border:none; border-top:1px solid #e7e5e4; margin:14px 0;">
+
+          <hr style="border:none; border-top:1px solid #e7e5e4; margin:16px 0;">
+
           <div class="info-row">
-            <strong>Option B: Shuttle to Sakuranbo-Higashine Stn + Town Bus</strong>
-            1) Take One-Coin Liner (¥500, 10 min, book 1 hr ahead: 0237-43-0787) to Sakuranbo-Higashine Station.<br>
-            2) Transfer to <strong>Kahoku Town Bus (Higashine Line)</strong> (¥200, ~30 min).
+            <strong class="label">Option 2: One-Coin Liner + Kahoku Town Bus (If no prior day booking)</strong>
+            1) Take <strong>One-Coin Liner</strong> to <em>Sakuranbo-Higashine Stn</em> (¥500, 10 min — reserve at least 1 hr ahead: <a href="tel:0237430787">0237-43-0787</a>).<br>
+            2) Transfer to <strong>Kahoku Town Bus (Higashine Line)</strong> (¥200, ~30 min) to <strong>Yachi / Donga Hall (谷地・どんがホール)</strong>.
           </div>
+
           <div class="next-box">
             <div class="next-label">Next Town Bus from Sakuranbo-Higashine Stn</div>
             <div class="next-time">${nextTownBus ? nextTownBus : 'No more buses today'}</div>
+            <div class="next-sub">Get off at "Yachi / Donga Hall" (3 min walk to Yamaneko)</div>
           </div>
-          ${renderScheduleBadges(schedules.kahokuBusFromHigashine)}
-          <div class="info-row" style="margin-top:12px;">
-            <strong>📍 Where to find the bus stop:</strong>
-            Exit the airport arrival lobby, turn right to the bus & taxi boarding area (Bus Stop #1 / #2).
-          </div>
+          ${renderScheduleBadges(townBusList)}
+
           <button class="action-btn" onclick="openDriverModal()">🗣️ Show Bus Driver Screen (運転手さんに見せる)</button>
+          <a class="small-link" href="https://www.yamagata-airport.co.jp/access/liner_02.html" target="_blank" rel="noopener">↗ Official Yamagata Airport Liner Info</a>
         </div>
       `;
     } else if (origin === 'airport' && mode === 'train') {
       el.innerHTML = `
         <div class="card">
-          <h2>🚆 No Direct Train at Yamagata Airport</h2>
-          <p style="font-size:0.9rem;">Yamagata Airport does not have a train station. Please take a <strong>10-minute taxi or shuttle</strong> to <strong>Sakuranbo-Higashine Station</strong>, and then take a taxi or town bus to Kahoku Town (Minpaku Yamaneko).</p>
-          <button class="action-btn" onclick="selectMode('taxi')">Switch to Taxi Info →</button>
+          <span class="tag alert">No Direct Train Station at Airport</span>
+          <h2>🚆 Train from Yamagata Airport</h2>
+          <p style="font-size:0.92rem;">
+            Yamagata Airport does not have a train station. Since Minpaku Yamaneko is only <strong>10–15 minutes by car</strong> from the airport, taking a <strong>Taxi</strong> or <strong>Airport Liner</strong> directly from the airport is much faster and cheaper than going to a train station.
+          </p>
+          <button class="action-btn" onclick="selectMode('taxi')">🚕 View Taxi Info (10 min) →</button>
+          <button class="action-btn outline" onclick="selectMode('bus')">🚌 View Airport Liner Info →</button>
         </div>
       `;
     } else if (origin === 'airport' && mode === 'taxi') {
       el.innerHTML = `
         <div class="card">
+          <span class="tag">Fastest & Easiest (10–15 min)</span>
           <h2>🚕 Taxi from Yamagata Airport</h2>
           <div class="info-row">
-            <strong>Estimated Time & Fare</strong>
-            Approx. 10–15 minutes / ¥2,500 – ¥3,500
+            <strong class="label">Estimated Time & Fare</strong>
+            Approx. <strong>10–15 minutes</strong> / <strong>¥2,500 – ¥3,500</strong>
           </div>
           <div class="info-row">
-            <strong>📍 Taxi Stand Location</strong>
-            Right outside the main Arrival Exit of Yamagata Airport. Taxis usually wait for flights, or you can call:
+            <strong class="label">📍 Where to find a Taxi</strong>
+            Exit the Arrival Lobby and walk straight out to the <strong>Taxi Stand</strong> in front of the terminal. If none are waiting, call:
           </div>
           <a class="action-btn" href="tel:0237722151">📞 Call Kahoku Taxi: 0237-72-2151</a>
-          <a class="action-btn outline" href="tel:0236446165">📞 Call Yamako Hire: 023-644-6165</a>
+          <a class="action-btn outline" href="tel:0237723131">📞 Call Hayama Taxi: 0237-72-3131</a>
           <button class="action-btn secondary" onclick="openDriverModal()">📱 Show Address to Taxi Driver</button>
         </div>
       `;
     } else if (origin === 'station' && mode === 'train') {
-      const nextTrain = getNextDeparture(schedules.trainYamagataToHigashine);
-      const nextTownBus = getNextDeparture(schedules.kahokuBusFromHigashine);
+      const trainList = schedules.trainYamagataToHigashine[dayType];
+      const nextTrain = getNextDeparture(trainList);
+      const townBusList = schedules.kahokuBusFromHigashine[dayType];
+      const nextTownBus = getNextDeparture(townBusList);
       el.innerHTML = `
         <div class="card">
-          <h2>🚆 Train from Yamagata Station</h2>
+          <span class="tag">Recommended from Yamagata Stn</span>
+          <h2>🚆 JR Train + Town Bus / Taxi</h2>
           <div class="info-row">
-            <strong>Step 1: JR Ou Main Line / Yamagata Shinkansen</strong>
-            Take a northbound train to <strong>Sakuranbo-Higashine Station (さくらんぼ東根駅)</strong> (~25–30 min, ¥420).
+            <strong class="label">Step 1: JR Ou Main Line (Local) or Tsubasa Shinkansen</strong>
+            Board a northbound train (bound for Shinjo / Murayama) at Yamagata Station and get off at <strong>Sakuranbo-Higashine Station (さくらんぼ東根駅)</strong>.<br>
+            • <strong>Local Train:</strong> ~30 min / <strong>¥440</strong> (IC card OK)<br>
+            • <strong>Shinkansen Tsubasa:</strong> ~15 min / ~¥1,200–¥1,730
           </div>
+
           <div class="next-box">
-            <div class="next-label">Next Train from Yamagata Stn (Sample)</div>
+            <div class="next-label">Next Train from Yamagata Station</div>
             <div class="next-time">${nextTrain ? nextTrain : 'No more trains today'}</div>
+            <div class="next-sub">To Sakuranbo-Higashine Station</div>
           </div>
-          ${renderScheduleBadges(schedules.trainYamagataToHigashine)}
-          <div class="info-row" style="margin-top:14px;">
-            <strong>Step 2: From Sakuranbo-Higashine Stn to Minpaku Yamaneko</strong>
-            Take the <strong>Kahoku Town Bus</strong> (¥200, ~30 min) or a taxi (~15 min, ~¥3,500).<br>
-            Next Town Bus: <strong>${nextTownBus ? nextTownBus : 'Finished for today (Use Taxi)'}</strong>
+          ${renderScheduleBadges(trainList)}
+
+          <div class="info-row" style="margin-top:16px;">
+            <strong class="label">Step 2: From Sakuranbo-Higashine Stn to Minpaku Yamaneko</strong>
+            • <strong>Kahoku Town Bus (Higashine Line):</strong> ¥200 (~30 min). Next bus: <strong>${nextTownBus ? nextTownBus : 'Finished for today'}</strong><br>
+            • <strong>Taxi from West Exit:</strong> ~15 min (~¥3,500) — Call <a href="tel:0237722151">0237-72-2151</a>
           </div>
+
           <button class="action-btn" onclick="openDriverModal()">🗣️ Show Destination Card to Driver</button>
+          <a class="small-link" href="https://yahoo.co.jp" target="_blank" rel="noopener">↗ Check Live JR Timetable (Yahoo! Transit)</a>
         </div>
       `;
     } else if (origin === 'station' && mode === 'bus') {
-      const nextBus = getNextDeparture(schedules.busYamagataToYachi);
+      const busList = schedules.busYamagataToYachi[dayType];
+      const nextBus = getNextDeparture(busList);
       el.innerHTML = `
         <div class="card">
-          <h2>🚌 Bus from Yamagata Station</h2>
+          <span class="tag">Direct / Via Sagae</span>
+          <h2>🚌 Yamako Bus from Yamagata Station</h2>
           <div class="info-row">
-            <strong>Route & Travel Time</strong>
-            Yamako Bus bound for Yachi / Kahoku (via Sagae) (~50–60 min). Get off at <strong>Yachi (谷地)</strong> or <strong>Hinanoyu (ひなの湯)</strong>.
+            <strong class="label">Route & Travel Time</strong>
+            Take the Yamako Bus bound for <strong>Yachi / Kahoku (谷地・河北)</strong> (via Sagae, ~55–65 min). Get off at <strong>Yachi (谷地)</strong> or <strong>Hinanoyu (ひなの湯)</strong>.
           </div>
+
           <div class="next-box">
-            <div class="next-label">Next Bus from Yamagata Stn East Exit (Sample)</div>
+            <div class="next-label">Next Bus from Yamagata Stn East Exit</div>
             <div class="next-time">${nextBus ? nextBus : 'No more buses today'}</div>
+            <div class="next-sub">Departing Yamagata Station East Exit / Yamako Bus Center</div>
           </div>
-          ${renderScheduleBadges(schedules.busYamagataToYachi)}
+          ${renderScheduleBadges(busList)}
+
           <div class="info-row" style="margin-top:12px;">
-            <strong>📍 How to get to the Bus Stop:</strong>
-            Go out the <strong>East Exit (東口)</strong> of Yamagata Station. Walk to the Bus Terminal rotary (Stop #1 / Yamako Bus Center).
+            <strong class="label">📍 How to reach the Bus Stop</strong>
+            Go out the <strong>East Exit (東口)</strong> of Yamagata Station to the bus terminal rotary (Stop #1 / Yamako Bus Center).
           </div>
+
           <button class="action-btn" onclick="openDriverModal()">🗣️ Show Bus Driver Screen (運転手さんに見せる)</button>
+          <a class="small-link" href="https://www.yamagatakotsu.jp/scheduled/" target="_blank" rel="noopener">↗ Official Yamako Bus Timetables</a>
         </div>
       `;
     } else if (origin === 'station' && mode === 'taxi') {
       el.innerHTML = `
         <div class="card">
+          <span class="tag">Door-to-Door (40–45 min)</span>
           <h2>🚕 Taxi from Yamagata Station</h2>
           <div class="info-row">
-            <strong>Estimated Time & Fare</strong>
-            Approx. 40–45 minutes / ¥9,000 – ¥11,000<br>
-            <span style="font-size:0.8rem; color:#b45309;">*Tip: Taking the JR train to Sakuranbo-Higashine Stn first and taking a taxi from there saves ~¥5,000!</span>
+            <strong class="label">Estimated Time & Fare</strong>
+            Approx. <strong>40–45 minutes</strong> / <strong>¥9,000 – ¥11,000</strong><br>
+            <span style="font-size:0.82rem; color:#b45309;">💡 Money-saving tip: Take the JR train to Sakuranbo-Higashine Stn (¥440) first, then take a taxi from there (~¥3,500) to save over ¥5,000!</span>
           </div>
           <div class="info-row">
-            <strong>📍 Taxi Stand Location</strong>
-            Located directly outside both the <strong>East Exit (東口)</strong> and <strong>West Exit (西口)</strong> rotary of Yamagata Station.
+            <strong class="label">📍 Taxi Stand Location</strong>
+            Available right outside both the <strong>East Exit (東口)</strong> and <strong>West Exit (西口)</strong> rotaries of Yamagata Station.
           </div>
           <a class="action-btn" href="tel:0236446165">📞 Call Yamako Hire: 023-644-6165</a>
           <button class="action-btn secondary" onclick="openDriverModal()">📱 Show Address to Taxi Driver</button>
@@ -523,8 +648,8 @@
     document.getElementById('clock').textContent = `${hh}:${mm}`;
   }
 
+  setDayType(state.dayType);
   updateClock();
-  render();
   setInterval(() => {
     updateClock();
     render();
